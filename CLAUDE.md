@@ -5,13 +5,14 @@ Running project of the course ASE27-1 (Agentic Software Engineering). A web app:
 - Case spec: `docs/case/TRB-JS-001.md`
 - Course notes and grading: `docs/course/notes.md`
 - Framing (approved): `docs/framing/framing.md`
+- First version plan (OpenSpec, approved): `openspec/changes/add-tribunal-first-version/`
 - Reverse interview log: `docs/framing/interview.md`
 - Project brief (input, not approved): `docs/framing/brief.md`
 - Brief vs. course rules, open conflicts: `docs/framing/brief-review.md`
 
 ## Status
 
-Framing stage (Module 6). The problem statement, stakeholder list, definition of done and out-of-scope list were approved on 2026-12-16. No code yet. Storage is chosen; the rest of the stack is not.
+Framing stage (Module 6). The problem statement, stakeholder list, definition of done and out-of-scope list were approved on 2026-12-16. The OpenSpec change `add-tribunal-first-version` was approved on 2026-12-16. No code yet.
 
 ## Decisions
 
@@ -26,13 +27,15 @@ Framing stage (Module 6). The problem statement, stakeholder list, definition of
 - 2026-12-16, model provider: Gemini API only.
 - 2026-12-16, access: running a trial needs a key from a list the server generates; keys are handed to chosen people.
 - 2026-12-16, other cases: the user writes the profiles; the system's code builds every prompt.
+- 2026-12-16, advocates: every case has exactly four, two for the defense and two for the prosecution (overrides the brief's 2–6).
+- 2026-12-16, stack: Next.js with TypeScript, SQLite through `node:sqlite`, `@google/genai`, one model for all roles.
+- 2026-12-16, limits: 3 attempts per role, 14 calls per trial, a maximum output length per call, one running trial per key.
+- 2026-12-16, deferred: caching the charge sheet across calls (departs from Module 9).
 
 ## Open questions
 
 - Hosting for the deployed app: it needs a persistent disk for the SQLite file.
 - Which Gemini models.
-- Retry count and call cap numbers.
-- Other cases: how many advocates (the brief allows 2–6).
 - The case pack cites the course textbook, section "The running project", which has not been provided.
 
 ## Rules from the course materials

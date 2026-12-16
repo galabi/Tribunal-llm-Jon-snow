@@ -1,6 +1,6 @@
 # Framing (Module 6)
 
-**Drafted by the agent, approved by the student as written on 2026-12-16** (interview question 11). The number of advocates and the Gemini models are still open (section 5).
+**Drafted by the agent, approved by the student as written on 2026-12-16** (interview question 11). The number of advocates was decided afterwards (interview question 12); the Gemini models are still open (section 5).
 
 Tags: **[D n]** the student decided it (question n in `interview.md`) · **[C Mn]** course rule, Module n · **[Case]** case pack · **[P]** agent's proposal, approved with the draft.
 
@@ -34,7 +34,7 @@ Tags: **[D n]** the student decided it (question n in `interview.md`) · **[C Mn
 | 8 | SQLite holds cases, opinions and each call's model, verdict, tokens, cost and time | Query after a run | [D 8], [C M7] |
 | 9 | The call log can be exported to a file | Download and open it | [D 9] |
 | 10 | The app is published online, and its data survives a restart | Restart, then reload a past trial | [D 7], [P] |
-| 11 | A user can submit another case and run it | Run one second case | [D 1] |
+| 11 | A user can submit another case, with two defense and two prosecution advocates, and run it | Run one second case | [D 1], [D 12] |
 | 12 | Setup and run steps are in the README | Follow them on a clean copy | [P] |
 | 13 | The server generates a list of access keys, and no trial runs without one | Request a run with no key and with a wrong key | [D 10] |
 | 14 | Access keys keep working after a restart | Restart, then use an earlier key | [P] |
@@ -62,8 +62,7 @@ Also out of the first version [P]:
 
 Open:
 
-1. **Number of advocates** in other cases. The brief allows 2–6; the course case has four. It changes the call cap.
-2. **Gemini models.** Which ones, and whether the free tier is enough, is not checked yet.
+1. **Gemini models.** Which ones, and whether the free tier is enough, is not checked yet.
 
 Answered [D 10]: the user writes the profiles, the system builds the prompts, Gemini only, access by server-generated keys. The textbook section and the deadline were skipped.
 

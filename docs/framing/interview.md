@@ -78,3 +78,17 @@ Decisions, as the agent reads them: the user writes the profiles; the system's o
 > כן, לאשר ולדחוף
 
 Decision: the framing is approved, including the agent's proposals. The number of advocates, suggested afterwards in chat as fixed at four, was not part of the draft and stays open.
+
+## 12. Four advocates in every case, two for the defense and two for the prosecution? (2026-12-16)
+
+> כן, ארבעה
+
+Decision: every case has exactly four advocates, two on each side (overrides the brief's 2–6).
+
+## 13. Approve the OpenSpec plan, including the agent's proposals, and push to GitHub? (2026-12-16)
+
+The proposals listed: Next.js with TypeScript; SQLite through `node:sqlite`; one Gemini model for all roles; 3 attempts per role, 14 calls per trial and a maximum output length; trials visible only to the key that ran them; one running trial per key; name-free judge questions for other cases; the built-in case viewable without a key; caching the charge sheet deferred (departs from Module 9).
+
+> כן, לאשר ולדחוף
+
+Decision: the plan is approved with these proposals.
