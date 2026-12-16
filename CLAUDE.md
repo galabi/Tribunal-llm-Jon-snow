@@ -4,13 +4,14 @@ Running project of the course ASE27-1 (Agentic Software Engineering). A web app:
 
 - Case spec: `docs/case/TRB-JS-001.md`
 - Course notes and grading: `docs/course/notes.md`
+- Framing (approved): `docs/framing/framing.md`
 - Reverse interview log: `docs/framing/interview.md`
 - Project brief (input, not approved): `docs/framing/brief.md`
 - Brief vs. course rules, open conflicts: `docs/framing/brief-review.md`
 
 ## Status
 
-Framing stage (Module 6). No problem statement, stakeholder list, definition of done or out-of-scope list yet, and no code or stack decision.
+Framing stage (Module 6). The problem statement, stakeholder list, definition of done and out-of-scope list were approved on 2026-12-16. No code yet. Storage is chosen; the rest of the stack is not.
 
 ## Decisions
 
@@ -20,12 +21,18 @@ Framing stage (Module 6). No problem statement, stakeholder list, definition of 
 - 2026-12-16, failures: a limited number of retries and a cap on model calls, then a visible failure (overrides the brief's "never fail mid-run").
 - 2026-12-16, layout: verdicts are shown first, all three together.
 - 2026-12-16, repo: git with a public GitHub repo, as grading requires. `.env` and log files are not committed.
+- 2026-12-16, deployment: the app will be published online.
+- 2026-12-16, storage: standalone, with no external database service. A SQLite file on the app's own server holds cases, opinions and the model call log (replaces the earlier Supabase choice). The call log can be exported to a file.
+- 2026-12-16, model provider: Gemini API only.
+- 2026-12-16, access: running a trial needs a key from a list the server generates; keys are handed to chosen people.
+- 2026-12-16, other cases: the user writes the profiles; the system's code builds every prompt.
 
 ## Open questions
 
-- Storage and call log: the student suggested a log file of all API traffic; depends on whether the app is deployed.
+- Hosting for the deployed app: it needs a persistent disk for the SQLite file.
+- Which Gemini models.
 - Retry count and call cap numbers.
-- Other cases: who the four advocates are, and where their profiles come from, is undecided.
+- Other cases: how many advocates (the brief allows 2–6).
 - The case pack cites the course textbook, section "The running project", which has not been provided.
 
 ## Rules from the course materials

@@ -9,7 +9,7 @@ The agent's comparison of `brief.md` with `CLAUDE.md`, `docs/course/notes.md` an
 | 1 | The user's API key may be kept in browser local storage | Keys and prompts live on the server only (Module 7) | Decided 2026-12-16: server only |
 | 2 | Retries so that "trials never fail mid-run" | A failed or malformed call is shown as a failure, never as a verdict; retry or fail visibly | Decided 2026-12-16: limited retries and a call cap, then a visible failure |
 | 3 | No limit on calls or spend | Cap calls and spend per deliberation; the case is seven calls (Module 9). Retries and 2–6 advocates change the count | Decided 2026-12-16: there is a call cap; the number is open |
-| 4 | Storage is "LocalStorage / SQLite / Supabase" | The database keeps charge sheets, opinions and a log of each call: model, verdict, tokens, cost, time (Module 7) | Open: the student suggested a log file for all API traffic and asked for the agent's view |
+| 4 | Storage is "LocalStorage / SQLite / Supabase" | The database keeps charge sheets, opinions and a log of each call: model, verdict, tokens, cost, time (Module 7) | Decided 2026-12-16: SQLite on the app's own server |
 | 5 | Verdicts sit in the third tab, unlocked later | Verdicts first and all three together (Module 8) | Decided 2026-12-16: verdicts first, all three together |
 
 ## Gaps
@@ -29,4 +29,6 @@ The agent's comparison of `brief.md` with `CLAUDE.md`, `docs/course/notes.md` an
 
 > Maybe we can use any file like logs that will save any trafic of api? what do uthink about this?
 
-Agent's view: a file of one JSON line per model call is a good call log and easy to show as evidence. It covers the log only, not custom cases and opinions, and it is lost on hosts without a persistent disk, such as Netlify functions. Recommendation: a log file if the app only runs locally; a database (Supabase) if it is deployed. Keys and request headers are never written to the log. Not decided.
+Agent's view: a file of one JSON line per model call is a good call log and easy to show as evidence. It covers the log only, not custom cases and opinions, and it is lost on hosts without a persistent disk, such as Netlify functions. Recommendation: a log file if the app only runs locally; a database (Supabase) if it is deployed. Keys and request headers are never written to the log. The student then confirmed the app will be deployed, so Supabase applies.
+
+Later the same day the student replaced this with a standalone setup: SQLite on the app's own server (interview question 8).
