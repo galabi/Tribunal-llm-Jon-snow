@@ -25,7 +25,7 @@ When the rulings are ready, the system SHALL show all three together above the a
 
 #### Scenario: Finished trial
 - **WHEN** a finished trial is opened
-- **THEN** the three rulings are the first content, each with its judge, model, verdict, principle, reasons, objection and doubt
+- **THEN** the three rulings are the first content, each showing its judge, model, verdict and principle, with reasons, objection and doubt opening on request
 
 #### Scenario: Judges still running
 - **WHEN** only some judges have finished

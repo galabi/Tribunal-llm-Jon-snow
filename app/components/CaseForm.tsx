@@ -35,8 +35,8 @@ export function CaseForm({ onSave }: { onSave: (input: unknown) => Promise<void>
   const area = (name: string, label: string) => <label>{label}<textarea name={name} rows={3} /></label>;
 
   return (
-    <form onSubmit={submit} className="card">
-      <h3>New case</h3>
+    <form onSubmit={submit} className="case">
+      <h2>New case</h2>
       {input("title", "Title")}
       {input("sourceMaterial", "Source material")}
       {input("defendant", "Defendant")}
@@ -44,9 +44,9 @@ export function CaseForm({ onSave }: { onSave: (input: unknown) => Promise<void>
       {area("question", "Exact question")}
       {area("agreedFacts", "Agreed facts, one per line")}
       {area("openQuestions", "Open questions, one per line")}
-      <div className="grid">
+      <div className="pairs">
         {SIDES.map((side, i) => (
-          <fieldset key={i}>
+          <fieldset key={i} className={side}>
             <legend>{side === "defense" ? "Defense" : "Prosecution"} {(i % 2) + 1}</legend>
             {input(`${i}.name`, "Name")}
             {area(`${i}.task`, "Task: what this advocate argues")}
@@ -60,7 +60,7 @@ export function CaseForm({ onSave }: { onSave: (input: unknown) => Promise<void>
         ))}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-      <div className="row"><button type="submit">Save case</button></div>
+      <p><button type="submit" className="primary">Save case</button></p>
     </form>
   );
 }

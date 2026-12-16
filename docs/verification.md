@@ -20,3 +20,8 @@ Total: 34 tests pass.
 
 - The fake server crashed on a page visit (test code). The app showed those trials as failed, with no verdicts. Fixed.
 - `npm ci` skips the install script of `protobufjs` (a dependency of `@google/genai`). The real calls worked without it.
+
+## Courtroom design (2026-12-16)
+
+Checked in the browser with `next dev` and the fake server: verdicts, one judge forced to fail, arguments, seats while running, new case form, no horizontal scroll at 375 px, no console errors. `npm test` (35) and `npm run typecheck` pass. A production build with the new styles has not been run.
+- 2026-12-16: the production build of the courtroom design passes on a clean copy.

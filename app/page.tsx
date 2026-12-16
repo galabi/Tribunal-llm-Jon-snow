@@ -100,24 +100,25 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Tribunal</h1>
-      <p className="muted">Four advocates argue. Three judges rule, each alone. Their verdicts are never merged.</p>
-
-      {key ? (
-        <div className="row">
-          <span className="muted">Access key entered.</span>
-          <button onClick={forgetKey}>Forget key</button>
-          <button onClick={download}>Download call log</button>
+      <header className="masthead">
+        <div>
+          <h1>Tribunal</h1>
+          <p>Four advocates argue. Three judges rule, each alone.</p>
         </div>
-      ) : (
-        <form className="row" onSubmit={enterKey}>
-          <input name="key" type="password" placeholder="Access key" aria-label="Access key" required />
-          <button type="submit">Use key</button>
-          <span className="muted">A key is needed to run a trial.</span>
-        </form>
-      )}
+        {key ? (
+          <div className="row">
+            <button onClick={download}>Download call log</button>
+            <button onClick={forgetKey}>Forget key</button>
+          </div>
+        ) : (
+          <form className="row" onSubmit={enterKey}>
+            <input name="key" type="password" placeholder="Access key" aria-label="Access key" required />
+            <button type="submit">Use key</button>
+          </form>
+        )}
+      </header>
 
-      <div className="row">
+      <div className="row toolbar">
         <select
           aria-label="Case"
           value={selected?.id ?? ""}
@@ -125,20 +126,24 @@ export default function Home() {
         >
           {cases.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
         </select>
-        <button onClick={start} disabled={!key || !selected || trial?.status === "running"}>Start trial</button>
-        {key && <button onClick={() => { setAdding(!adding); setTrial(undefined); }}>{adding ? "Cancel" : "New case"}</button>}
+        <button className="primary" onClick={start} disabled={!key || !selected || trial?.status === "running"}>Start trial</button>
+        {!key && <span className="hint">Enter an access key to run a trial.</span>}
+        <span className="spacer" />
         {trial && <button onClick={() => setTrial(undefined)}>Back to charge sheet</button>}
+        {key && <button onClick={() => { setAdding(!adding); setTrial(undefined); }}>{adding ? "Cancel" : "New case"}</button>}
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
 
       {past.length > 0 && (
-        <details>
+        <details className="past">
           <summary>Past trials ({past.length})</summary>
           <ul>
             {past.map((p) => (
               <li key={p.id}>
-                <button onClick={() => open(p.id)}>Open</button> {p.title} · {new Date(p.createdAt).toLocaleString()} · {p.status}
+                <button onClick={() => open(p.id)}>Open</button>
+                <span>{p.title}</span>
+                <span className="muted">{new Date(p.createdAt).toLocaleString()}, {p.status}</span>
               </li>
             ))}
           </ul>

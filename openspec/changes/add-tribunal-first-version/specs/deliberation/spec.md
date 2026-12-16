@@ -52,6 +52,10 @@ The system SHALL limit the attempts per role and the model calls per trial throu
 - **WHEN** Gemini reports a retry delay longer than two minutes
 - **THEN** the role is marked failed without further attempts and the reason says the quota is used up
 
+#### Scenario: Request refused
+- **WHEN** Gemini refuses the request itself, such as for an invalid key or unknown model
+- **THEN** the role is marked failed without further attempts
+
 #### Scenario: Cap reached
 - **WHEN** a further call would exceed the trial's cap
 - **THEN** no call is made and the unfinished role is marked failed

@@ -89,6 +89,7 @@ export async function runTrial(runtime: Runtime, trialId: string): Promise<void>
         let output: T | undefined;
         let outcome = "ok";
         let backoffMs = 0;
+        let rejected = false;
         try {
           reply = await client.generate(prompt, { model, maxOutputTokens: limits.maxOutputTokens });
           output = parse(reply.text);
@@ -103,6 +104,8 @@ export async function runTrial(runtime: Runtime, trialId: string): Promise<void>
           if (outcome === "malformed" && reply?.finishReason && reply.finishReason !== "STOP") {
             lastError += ` The model stopped early: ${reply.finishReason}.`;
           }
+          // A refused request (bad key, unknown model) is refused again, so it is not retried.
+          rejected = [400, 401, 403, 404].includes(error?.status);
           // Never retry at once: the provider may report a delay of zero while the limit still applies.
           if (error instanceof RateLimited) backoffMs = Math.max(error.retryAfterMs ?? 0, 15_000 * attempt);
           else if (outcome === "error") backoffMs = 5_000 * attempt;
@@ -125,6 +128,7 @@ export async function runTrial(runtime: Runtime, trialId: string): Promise<void>
           setStatus(role, "done", output);
           return output;
         }
+        if (rejected) break;
         if (outcome === "rate_limited" && backoffMs > LONGEST_WAIT_MS) break;
         if (backoffMs && attempt < limits.maxAttemptsPerRole && calls < limits.maxCallsPerTrial) {
           setStatus(role, "waiting");

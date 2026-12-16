@@ -135,6 +135,13 @@ describe("retries, caps and failures", () => {
     expect(role(result, "kant").error).toContain("daily quota");
   });
 
+  test("a refused request is not retried", async () => {
+    const result = await run((r) => (r === "kant" ? Object.assign(new Error("API key not valid"), { status: 400 }) : (undefined as any)));
+    expect(result.log.filter((r) => r.role === "kant")).toHaveLength(1);
+    expect(result.waits).toEqual([]);
+    expect(role(result, "kant").status).toBe("failed");
+  });
+
   test("one failed judge is shown as a failure and the others stand", async () => {
     const result = await run((r) => (r === "arendt" ? "{}" : (undefined as any)));
     expect(result.trial.status).toBe("failed");

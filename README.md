@@ -34,6 +34,14 @@ A key holder can download the log of their own trials in the app. The operator c
 npm run -s export-log > calls.jsonl
 ```
 
+## Deploy on Render
+
+`render.yaml` describes the service: one paid instance with a 1 GB disk (about $7.25 a month when checked on 2026-12-16, see `docs/hosting.md`). The free plan has no persistent disk, so the database and access keys would be lost on each restart.
+
+1. In the Render dashboard choose **New → Blueprint** and connect this repository.
+2. Enter `GEMINI_API_KEY` and `GEMINI_MODEL` when asked.
+3. After the first deploy, open the service's **Shell** and run `npm run keys`.
+
 ## Limits
 
 Defaults: 5 model calls a minute across all trials (the free-tier limit of `gemini-3.8-flash`, so a trial takes at least a minute; that model also allows only 20 calls a day), 3 attempts per role, 14 model calls per trial, 4096 output tokens per call, one running trial per key. All except the last are settings in `.env.example`.

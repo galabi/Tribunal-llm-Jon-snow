@@ -92,3 +92,11 @@ The proposals listed: Next.js with TypeScript; SQLite through `node:sqlite`; one
 > כן, לאשר ולדחוף
 
 Decision: the plan is approved with these proposals.
+
+## 14. Which of three designs should the site use? (2026-12-16)
+
+The agent made three HTML mockups in `docs/design/` and noted that the third hides reasons, objection and doubt until clicked.
+
+> i want c
+
+Decision: the courtroom design.

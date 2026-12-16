@@ -31,10 +31,11 @@ Framing stage (Module 6). The problem statement, stakeholder list, definition of
 - 2026-12-16, stack: Next.js with TypeScript, SQLite through `node:sqlite`, `@google/genai`, one model for all roles.
 - 2026-12-16, limits: 3 attempts per role, 14 calls per trial, a maximum output length per call, one running trial per key.
 - 2026-12-16, deferred: caching the charge sheet across calls (departs from Module 9).
+- 2026-12-16, hosting: Render (`render.yaml`, `docs/hosting.md`).
+- 2026-12-16, look: the courtroom design (`docs/design/option-c-courtroom.html`, chosen over two others). Verdict and principle are always visible; the rest of each ruling opens on click.
 
 ## Open questions
 
-- Hosting for the deployed app: it needs a persistent disk for the SQLite file.
 - Which Gemini model: `gemini-3.8-flash` allows only 20 free calls a day (`docs/models.md`).
 - The case pack cites the course textbook, section "The running project", which has not been provided.
 
