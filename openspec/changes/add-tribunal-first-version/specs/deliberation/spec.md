@@ -48,6 +48,10 @@ The system SHALL limit the attempts per role and the model calls per trial throu
 - **WHEN** Gemini answers with a rate-limit error and attempts remain
 - **THEN** the system waits before retrying and the trial shows that it is waiting
 
+#### Scenario: Daily quota used up
+- **WHEN** Gemini reports a retry delay longer than two minutes
+- **THEN** the role is marked failed without further attempts and the reason says the quota is used up
+
 #### Scenario: Cap reached
 - **WHEN** a further call would exceed the trial's cap
 - **THEN** no call is made and the unfinished role is marked failed

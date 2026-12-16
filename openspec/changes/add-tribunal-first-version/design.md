@@ -23,6 +23,15 @@ Greenfield: the repo holds only documents. Constraints come from `docs/framing/f
 9. **Limits (proposal):** 3 attempts per role, 14 calls per trial, a maximum output length per call, one running trial per key. Spend is bounded by the call cap and output length; cost per call is estimated from a configurable price table.
 10. **Access keys (proposal for details):** random, stored in SQLite, listed with a server command. The browser sends the key in a header and keeps it for the session only. Alternative: accounts, which are out of scope.
 
+Added while building (agent's choices, not yet confirmed):
+
+- In a user-entered case each advocate needs a name, side and task; the other profile fields are optional. Open questions are entered one per line, without a category.
+- Evidence rules for a user-entered case are fixed text that names the user's source.
+- A model call times out after 120 seconds (`REQUEST_TIMEOUT_MS`).
+- Five access keys are created on first start.
+- The default maximum output length is 4096 tokens.
+- Added after the first real run: at most 5 model calls a minute across all trials (`REQUESTS_PER_MINUTE`), a minimum delay before retrying, and no retry when the daily quota is used up.
+
 ## Risks / Trade-offs
 
 - [Free-tier limits make seven calls fail] → configurable concurrency and backoff; measure in the first real run.

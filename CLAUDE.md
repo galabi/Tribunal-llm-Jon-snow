@@ -12,7 +12,7 @@ Running project of the course ASE27-1 (Agentic Software Engineering). A web app:
 
 ## Status
 
-Framing stage (Module 6). The problem statement, stakeholder list, definition of done and out-of-scope list were approved on 2026-12-16. The OpenSpec change `add-tribunal-first-version` was approved on 2026-12-16. No code yet.
+Framing stage (Module 6). The problem statement, stakeholder list, definition of done and out-of-scope list were approved on 2026-12-16. The OpenSpec change `add-tribunal-first-version` was approved on 2026-12-16. Tasks 1.x–5.x are done (`docs/verification.md`); the first full real trial ran on 2026-12-16 (`docs/runs/`). Still open: 6.x (hosting and release).
 
 ## Decisions
 
@@ -35,7 +35,7 @@ Framing stage (Module 6). The problem statement, stakeholder list, definition of
 ## Open questions
 
 - Hosting for the deployed app: it needs a persistent disk for the SQLite file.
-- Which Gemini models.
+- Which Gemini model: `gemini-3.8-flash` allows only 20 free calls a day (`docs/models.md`).
 - The case pack cites the course textbook, section "The running project", which has not been provided.
 
 ## Rules from the course materials
@@ -48,6 +48,10 @@ Framing stage (Module 6). The problem statement, stakeholder list, definition of
 - A failed or malformed model call is shown as a failure, never as a verdict.
 - Treat prompts as code: versioned and reviewed.
 - Cap model calls and spend per deliberation.
+
+## Commands
+
+`npm test`, `npm run typecheck`, `npm run build`. See `README.md`.
 
 ## How we work
 
